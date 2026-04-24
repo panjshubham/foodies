@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriSense - Smart Food Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header role="banner">
+        <h1>NutriSense</h1>
+        <p>Your AI Dietary Consultant</p>
+    </header>
+
+    <main role="main" class="container">
+        <!-- Security Note -->
+        <div class="security-banner" role="alert" aria-live="polite">
+            <strong>Security Notice:</strong> Your API Key is stored securely in your browser and is NEVER sent to our server. Zero-trust architecture.
+        </div>
+
+        <section class="config-section" aria-labelledby="config-title">
+            <h2 id="config-title">1. Configuration</h2>
+            <div class="form-group">
+                <label for="api-key">Google Gemini API Key (Required)</label>
+                <input type="password" id="api-key" placeholder="Enter your gemini-1.5-flash API key" aria-required="true">
+            </div>
+        </section>
+
+        <section class="input-section" aria-labelledby="input-title">
+            <h2 id="input-title">2. What's on your mind?</h2>
+            <div class="form-group">
+                <label for="food-input">What did you eat, or what are you craving?</label>
+                <textarea id="food-input" rows="4" placeholder="e.g., I am craving a huge slice of chocolate cake..." aria-required="true"></textarea>
+            </div>
+            <button id="submit-btn" aria-label="Get Dietary Advice">Get Advice</button>
+        </section>
+
+        <section class="results-section" aria-live="assertive">
+            <div id="loading" class="hidden">Thinking... 🤔</div>
+            <div id="error-message" class="error hidden" role="alert"></div>
+            <div id="result-container" class="hidden">
+                <h2>Dietary Advice</h2>
+                <div id="result-content"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
